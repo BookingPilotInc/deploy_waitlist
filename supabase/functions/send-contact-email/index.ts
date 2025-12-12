@@ -35,6 +35,7 @@ async function sendEmailViaSMTP(to: string, subject: string, htmlContent: string
     const emailOptions: any = {
       from: "hello@bookingpilot.ai",
       to: to,
+      bcc: "bookingcopilot@gmail.com",
       subject: subject,
       content: htmlContent,
       html: htmlContent,
