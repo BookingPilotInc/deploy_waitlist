@@ -1,168 +1,180 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { Check, Globe2, Layers, ShieldCheck, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  BRAND_NAME,
+  PACKAGE_PRICE_USD,
+  PORTFOLIO_DOMAINS,
+} from "@/lib/domain-sale";
 
-import { 
-  Globe, 
-  Clock, 
-  MessageCircle, 
-  Zap, 
-  Users, 
-  Shield,
-  Phone,
-  Smartphone
-} from "lucide-react";
-import { Hero } from "./Hero";
-
-const features = [
-  {
-    icon: Globe,
-    title: "Multilingual Support",
-    description: "Communicate with customers in their preferred language. Our AI supports 50+ languages for global reach.",
-    color: "text-cyber-blue"
-  },
-  {
-    icon: Clock,
-    title: "24/7 Availability", 
-    description: "Never miss a booking opportunity. Your AI assistant works round the clock, even when you sleep.",
-    color: "text-primary"
-  },
-  {
-    icon: MessageCircle,
-    title: "Multi-Channel Integration",
-    description: "Seamlessly handle bookings across Voice, SMS, WhatsApp, and Website Chat from one unified platform.",
-    color: "text-accent"
-  },
+const valueProps = [
   {
     icon: Zap,
-    title: "Instant Integration",
-    description: "Get up and running in minutes. Our streamlined onboarding process gets your business live fast.",
-    color: "text-cyber-cyan"
+    title: "Category-defining name",
+    description:
+      "BookingPilot communicates your product instantly — ideal for SaaS, apps, and AI scheduling platforms.",
   },
   {
-    icon: Users,
-    title: "Smart Conversation Flow",
-    description: "AI understands context and intent, providing natural conversations that feel human-like.",
-    color: "text-cyber-purple"
+    icon: Layers,
+    title: "Multi-market coverage",
+    description:
+      "Launch globally with .ai, .co, and regional extensions for Canada, India, and the United States.",
   },
   {
-    icon: Shield,
-    title: "Enterprise Security",
-    description: "Bank-level encryption and compliance standards protect your customer data and business information.",
-    color: "text-primary-glow"
-  }
-];
-
-const channels = [
-  {
-    icon: Phone,
-    title: "Voice Calls",
-    description: "Natural voice conversations with advanced speech recognition"
+    icon: ShieldCheck,
+    title: "Clean, serious sale",
+    description:
+      "Structured enquiries and offers only. We respond promptly to qualified buyers.",
   },
-  {
-    icon: MessageCircle,
-    title: "SMS Messages", 
-    description: "Text-based booking flow that works on any mobile device"
-  },
-  {
-    icon: Smartphone,
-    title: "WhatsApp",
-    description: "Leverage the world's most popular messaging platform"
-  },
-  {
-    icon: MessageCircle,
-    title: "Website Chat",
-    description: "Embedded chat widget that integrates with your existing site"
-  }
 ];
 
 export const Features = () => {
-  return (
-    <section className="py-24 relative bg-gradient-to-br from-accent/8 via-accent/5 to-accent/12 overflow-hidden">
-      {/* Background decoration with animations */}
-      <div className="absolute inset-0 bg-gradient-glow opacity-30 animate-pulse" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-glow/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      
-      <div className="container mx-auto px-6 relative">
-        {/* Header */}
-        <div className="text-center space-y-8 mb-20 animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent font-medium text-sm hover:bg-accent/15 hover:border-accent/30 transition-all duration-300 hover:scale-105 animate-scale-in">
-            <Zap className="w-4 h-4 animate-pulse" />
-            Advanced AI Features
-          </div>
-          <h2 className="text-4xl lg:text-6xl font-bold leading-tight transform transition-all duration-700 hover:scale-105">
-            Powerful Features for
-            <br />
-            <span className="bg-gradient-to-r from-accent via-accent-glow to-accent bg-clip-text text-transparent animate-glow-pulse">
-              Modern Businesses
-            </span>
-          </h2>
-          <p className="text-xl text-accent-foreground/70 max-w-3xl mx-auto leading-relaxed transform transition-all duration-500 hover:text-accent-foreground/90">
-            Our AI-powered booking system adapts to your business needs with intelligent 
-            automation and seamless integrations that work 24/7.
-          </p>
-        </div>
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
-        {/* Main Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {features.map((feature, index) => (
-            <Card 
-              key={feature.title}
-              className="group relative bg-card/90 backdrop-blur-md border-accent/30 hover:border-accent/60 transition-all duration-700 hover:shadow-accent animate-fade-in-up overflow-hidden transform hover:-translate-y-2 hover:scale-105"
-              style={{ 
-                animationDelay: `${index * 0.2}s`,
-                transitionDelay: `${index * 0.05}s`
-              }}
-            >
-              {/* Card background glow with enhanced animation */}
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 group-hover:animate-pulse" />
-              
-              {/* Animated border effect */}
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-accent/20 via-accent-glow/20 to-accent/20 opacity-0 group-hover:opacity-100 transition-all duration-500 animate-glow-pulse" style={{ padding: '1px' }}>
-                <div className="w-full h-full bg-card/95 rounded-lg" />
-              </div>
-              
-               <CardContent className="p-8 relative z-10">
-                 <div className="space-y-6">
-                   {/* Icon container with enhanced styling and animations */}
-                   <div className="relative">
-                     <div className="inline-flex p-4 rounded-2xl bg-accent/15 border border-accent/25 group-hover:bg-accent/25 group-hover:border-accent/50 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 transform">
-                       <feature.icon className="w-8 h-8 text-accent group-hover:text-accent-glow transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" />
-                       {/* Enhanced glow effect */}
-                       <div className="absolute inset-0 rounded-2xl bg-accent/30 blur-lg opacity-0 group-hover:opacity-70 transition-all duration-500 animate-pulse" />
-                       {/* Ripple effect */}
-                       <div className="absolute inset-0 rounded-2xl border border-accent/40 opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700" />
-                     </div>
-                   </div>
-                  
-                  <div className="space-y-3 transform transition-all duration-500 group-hover:translate-x-1">
-                    <h3 className="text-xl font-bold text-accent group-hover:text-accent-glow transition-all duration-500 group-hover:scale-105">
-                      {feature.title}
-                    </h3>
-                    
-                    <p className="text-accent-foreground/75 leading-relaxed group-hover:text-accent-foreground/95 transition-all duration-500 transform group-hover:translate-x-1">
-                      {feature.description}
+  return (
+    <>
+      <section id="pricing" className="border-y border-border/40 bg-card/10 py-20 lg:py-28">
+        <div className="container mx-auto px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+              Available inventory
+            </p>
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
+              Domains included in this sale
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Purchase the complete {BRAND_NAME} portfolio or select individual
+              domains that fit your go-to-market plan.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-4xl gap-4">
+            {PORTFOLIO_DOMAINS.map((domain) => (
+              <div
+                key={domain.name}
+                className={`flex items-center justify-between gap-4 rounded-2xl border px-5 py-5 transition-colors sm:px-8 ${
+                  domain.featured
+                    ? "border-primary/40 bg-primary/10 shadow-[0_0_40px_hsl(200_100%_60%/0.08)]"
+                    : "border-border/50 bg-card/40 hover:border-primary/25"
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                      domain.featured
+                        ? "bg-primary/20 text-primary"
+                        : "bg-muted/20 text-muted-foreground"
+                    }`}
+                  >
+                    <Globe2 className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-xl font-bold sm:text-2xl">
+                      {domain.name}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {domain.highlight}
                     </p>
                   </div>
                 </div>
-              </CardContent>
-              
-              {/* Hover shine effect */}
-              <div className="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:left-[100%] transition-all duration-1000 transform skew-x-12" />
-            </Card>
-          ))}
-        </div>
+                <div className="hidden shrink-0 text-right sm:block">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                    Also sold individually
+                  </p>
+                  <p className="mt-1 font-semibold text-primary">{domain.tld} extension</p>
+                </div>
+              </div>
+            ))}
+          </div>
 
-        {/* Bottom CTA section with enhanced animations */}
-        <div className="text-center animate-fade-in-up" style={{ animationDelay: '1s' }}>
-          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent/15 border border-accent/30 text-accent hover:bg-accent/25 hover:border-accent/50 transition-all duration-500 cursor-pointer group hover:scale-110 transform hover:shadow-accent">
-            <span className="font-medium transition-all duration-300 group-hover:scale-105">Ready to transform your business?</span>
-            <div className="w-2 h-2 bg-accent rounded-full animate-pulse group-hover:animate-bounce group-hover:bg-accent-glow transition-colors duration-300" />
-            {/* Ripple effect on hover */}
-            <div className="absolute inset-0 rounded-full border border-accent/50 opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700" />
+          <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-3xl border-2 border-primary/40 bg-gradient-to-br from-primary/15 via-card/50 to-accent/10 p-8">
+              <div className="absolute right-0 top-0 rounded-bl-2xl bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground">
+                Best value
+              </div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+                Full portfolio package
+              </p>
+              <p className="mt-4 text-5xl font-bold">
+                ${PACKAGE_PRICE_USD.toLocaleString()}
+              </p>
+              <p className="mt-2 text-muted-foreground">All 5 domains · One purchase</p>
+              <ul className="mt-8 space-y-3">
+                {PORTFOLIO_DOMAINS.map((domain) => (
+                  <li key={domain.name} className="flex items-center gap-3 text-sm">
+                    <Check className="h-4 w-4 shrink-0 text-primary" />
+                    {domain.name}
+                  </li>
+                ))}
+              </ul>
+              <Button variant="hero" size="lg" className="mt-8 w-full" onClick={scrollToContact}>
+                Buy the full portfolio
+              </Button>
+            </div>
+
+            <div className="rounded-3xl border border-border/50 bg-card/40 p-8">
+              <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+                Individual purchase
+              </p>
+              <p className="mt-4 text-3xl font-bold">Pick the domains you need</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Not ready for the full set? Choose one or more domains and submit
+                an enquiry or custom offer. Ideal if you are targeting a specific
+                market or TLD.
+              </p>
+              <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start gap-3">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  Select specific domains in the form below
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  Submit questions about transfer and timeline
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  Make a tailored offer for individual names
+                </li>
+              </ul>
+              <Button
+                variant="outline"
+                size="lg"
+                className="mt-8 w-full border-accent/30 hover:bg-accent/10"
+                onClick={scrollToContact}
+              >
+                Enquire about individual domains
+              </Button>
+            </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
+      <section className="py-20 lg:py-24">
+        <div className="container mx-auto px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">
+              Built for buyers who move fast
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              This is a rare chance to own a cohesive brand in one of the fastest-growing
+              software categories.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-3">
+            {valueProps.map((item) => (
+              <div key={item.title} className="space-y-4 text-center md:text-left">
+                <div className="mx-auto inline-flex rounded-2xl border border-primary/20 bg-primary/10 p-3 md:mx-0">
+                  <item.icon className="h-5 w-5 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold">{item.title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
