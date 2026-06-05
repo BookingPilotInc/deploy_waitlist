@@ -29,8 +29,6 @@ const PORTFOLIO_DOMAINS = [
   "bookingpilot.us",
 ];
 
-const PACKAGE_PRICE_USD = 2000;
-
 interface ContactEmailRequest {
   name: string;
   email: string;
@@ -96,7 +94,7 @@ function escapeHtml(value: string) {
 
 function getPurchaseLabel(payload: ContactEmailRequest) {
   if (payload.purchaseIntent === "package") {
-    return `Full portfolio package ($${PACKAGE_PRICE_USD.toLocaleString()} USD)`;
+    return "Full portfolio package (all 5 domains)";
   }
 
   if (payload.purchaseIntent === "individual") {
@@ -211,7 +209,6 @@ const handler = async (req: Request): Promise<Response> => {
       <p><strong>Lead type:</strong> ${inquiryLabel}</p>
       <p><strong>Purchase interest:</strong> ${escapeHtml(purchaseLabel)}</p>
       <p><strong>Domain(s):</strong> ${escapeHtml(domainList)}</p>
-      <p><strong>Listed portfolio price:</strong> $${PACKAGE_PRICE_USD.toLocaleString()} USD (full package)</p>
 
       <h3>Buyer details</h3>
       <p><strong>Name:</strong> ${safeName}</p>

@@ -9,7 +9,6 @@ import { Send, Mail, User, Phone, DollarSign } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   OWNER_EMAILS,
-  PACKAGE_PRICE_USD,
   PORTFOLIO_DOMAINS,
   type InquiryType,
   type PurchaseIntent,
@@ -29,7 +28,7 @@ interface FormData {
 function buildSubmissionSummary(formData: FormData) {
   const purchaseLabel =
     formData.purchaseIntent === "package"
-      ? `Full portfolio package ($${PACKAGE_PRICE_USD.toLocaleString()} USD)`
+      ? "Full portfolio package (all 5 domains)"
       : formData.purchaseIntent === "individual"
         ? `Individual domain(s): ${formData.selectedDomains.join(", ") || "Not specified"}`
         : "Custom offer";
@@ -202,8 +201,8 @@ export const ContactForm = () => {
               Request the portfolio or make an offer
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Tell us whether you want the full ${PACKAGE_PRICE_USD.toLocaleString()}{" "}
-              package or specific domains. Serious buyers receive a fast response.
+              Tell us whether you want the full portfolio or specific domains.
+              Serious buyers receive a fast response.
             </p>
           </div>
 
@@ -218,7 +217,7 @@ export const ContactForm = () => {
                   {
                     value: "package" as const,
                     title: "Full portfolio",
-                    description: `$${PACKAGE_PRICE_USD.toLocaleString()} — all 5 domains`,
+                    description: "All 5 domains — submit your offer",
                   },
                   {
                     value: "individual" as const,
@@ -373,9 +372,7 @@ export const ContactForm = () => {
                     name="offerAmount"
                     value={formData.offerAmount}
                     onChange={handleChange}
-                    placeholder={
-                      formData.purchaseIntent === "package" ? "e.g. 2,000" : "e.g. 750"
-                    }
+                    placeholder="Enter your offer in USD"
                     required
                   />
                 </div>

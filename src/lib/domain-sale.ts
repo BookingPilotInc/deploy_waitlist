@@ -33,8 +33,6 @@ export const PORTFOLIO_DOMAINS = [
   },
 ] as const;
 
-export const PACKAGE_PRICE_USD = 2000;
-
 export const OWNER_EMAILS = [
   "singh.rohit9986@gmail.com",
   "bookingcopilot@gmail.com",

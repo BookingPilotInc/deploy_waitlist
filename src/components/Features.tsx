@@ -1,10 +1,6 @@
 import { Check, Globe2, Layers, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  BRAND_NAME,
-  PACKAGE_PRICE_USD,
-  PORTFOLIO_DOMAINS,
-} from "@/lib/domain-sale";
+import { BRAND_NAME, PORTFOLIO_DOMAINS } from "@/lib/domain-sale";
 
 const valueProps = [
   {
@@ -34,7 +30,7 @@ export const Features = () => {
 
   return (
     <>
-      <section id="pricing" className="border-y border-border/40 bg-card/10 py-20 lg:py-28">
+      <section id="domains" className="border-y border-border/40 bg-card/10 py-20 lg:py-28">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
@@ -44,8 +40,8 @@ export const Features = () => {
               Domains included in this sale
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Purchase the complete {BRAND_NAME} portfolio or select individual
-              domains that fit your go-to-market plan.
+              Acquire the complete {BRAND_NAME} portfolio or select individual
+              domains. Submit an enquiry or your best offer to start the conversation.
             </p>
           </div>
 
@@ -80,7 +76,7 @@ export const Features = () => {
                 </div>
                 <div className="hidden shrink-0 text-right sm:block">
                   <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                    Also sold individually
+                    Available individually
                   </p>
                   <p className="mt-1 font-semibold text-primary">{domain.tld} extension</p>
                 </div>
@@ -96,10 +92,11 @@ export const Features = () => {
               <p className="text-sm font-semibold uppercase tracking-widest text-primary">
                 Full portfolio package
               </p>
-              <p className="mt-4 text-5xl font-bold">
-                ${PACKAGE_PRICE_USD.toLocaleString()}
+              <p className="mt-4 text-3xl font-bold">All 5 domains · one purchase</p>
+              <p className="mt-4 text-muted-foreground">
+                Secure the entire BookingPilot brand in a single transaction.
+                Submit your offer and we will respond with availability and next steps.
               </p>
-              <p className="mt-2 text-muted-foreground">All 5 domains · One purchase</p>
               <ul className="mt-8 space-y-3">
                 {PORTFOLIO_DOMAINS.map((domain) => (
                   <li key={domain.name} className="flex items-center gap-3 text-sm">
@@ -109,7 +106,7 @@ export const Features = () => {
                 ))}
               </ul>
               <Button variant="hero" size="lg" className="mt-8 w-full" onClick={scrollToContact}>
-                Buy the full portfolio
+                Submit portfolio offer
               </Button>
             </div>
 
@@ -120,8 +117,7 @@ export const Features = () => {
               <p className="mt-4 text-3xl font-bold">Pick the domains you need</p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Not ready for the full set? Choose one or more domains and submit
-                an enquiry or custom offer. Ideal if you are targeting a specific
-                market or TLD.
+                an enquiry or tailored offer for the names you want.
               </p>
               <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
@@ -130,11 +126,11 @@ export const Features = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  Submit questions about transfer and timeline
+                  Ask about transfer process and timeline
                 </li>
                 <li className="flex items-start gap-3">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  Make a tailored offer for individual names
+                  Propose your offer for individual names
                 </li>
               </ul>
               <Button
